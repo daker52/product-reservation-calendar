@@ -1,0 +1,327 @@
+.prc-calendar-widget {
+	--prc-primary: #2563eb;
+	--prc-primary-hover: #1d4ed8;
+	--prc-border: #e5e7eb;
+	--prc-bg: #ffffff;
+	--prc-text: #1f2937;
+	--prc-muted: #6b7280;
+	--prc-radius: 12px;
+	--prc-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	max-width: 480px;
+	margin: 1.5rem 0;
+	background: var(--prc-bg);
+	border: 1px solid var(--prc-border);
+	border-radius: var(--prc-radius);
+	box-shadow: var(--prc-shadow);
+	overflow: hidden;
+	color: var(--prc-text);
+}
+
+.prc-calendar-header {
+	padding: 1.25rem 1.5rem;
+	background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+	color: #fff;
+}
+
+.prc-calendar-title {
+	margin: 0 0 0.25rem;
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+
+.prc-calendar-subtitle {
+	margin: 0;
+	font-size: 0.875rem;
+	opacity: 0.9;
+}
+
+.prc-calendar-body {
+	padding: 1.25rem 1.5rem;
+}
+
+.prc-date-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+
+.prc-current-month {
+	font-weight: 600;
+	font-size: 1rem;
+}
+
+.prc-weekdays {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+	margin-bottom: 8px;
+	text-align: center;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--prc-muted);
+	text-transform: uppercase;
+}
+
+.prc-days-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+}
+
+.prc-day {
+	aspect-ratio: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	background: transparent;
+	border-radius: 8px;
+	font-size: 0.875rem;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	color: var(--prc-text);
+}
+
+.prc-day:hover:not(:disabled) {
+	background: #eff6ff;
+	color: var(--prc-primary);
+}
+
+.prc-day.prc-selected {
+	background: var(--prc-primary);
+	color: #fff;
+}
+
+.prc-day.prc-today {
+	font-weight: 700;
+	border: 2px solid var(--prc-primary);
+}
+
+.prc-day:disabled,
+.prc-day.prc-empty {
+	cursor: default;
+	color: #d1d5db;
+}
+
+.prc-day.prc-past {
+	color: #d1d5db;
+	cursor: not-allowed;
+}
+
+.prc-day.prc-day-full {
+	background: #fee2e2;
+	color: #b91c1c;
+	border: 1px solid #fecaca;
+	cursor: not-allowed;
+	font-weight: 600;
+}
+
+.prc-day.prc-day-full:hover {
+	background: #fee2e2;
+	color: #b91c1c;
+}
+
+.prc-day.prc-day-booked {
+	background: #ffedd5;
+	color: #c2410c;
+	border: 1px solid #fed7aa;
+	font-weight: 600;
+}
+
+.prc-day.prc-day-booked:hover:not(:disabled) {
+	background: #fed7aa;
+	color: #9a3412;
+}
+
+.prc-day.prc-day-booked.prc-selected {
+	background: var(--prc-primary);
+	color: #fff;
+	border-color: var(--prc-primary);
+}
+
+.prc-slot-btn.prc-slot-whole-day {
+	font-weight: 600;
+	min-width: 100%;
+}
+
+.prc-slots-section {
+	margin-top: 1.25rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--prc-border);
+}
+
+.prc-slots-title {
+	margin: 0 0 0.75rem;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.prc-slots-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.prc-slot-btn {
+	padding: 0.5rem 0.875rem;
+	border: 1px solid var(--prc-border);
+	background: #fff;
+	border-radius: 8px;
+	font-size: 0.875rem;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.prc-slot-btn:hover {
+	border-color: var(--prc-primary);
+	color: var(--prc-primary);
+}
+
+.prc-slot-btn.prc-selected {
+	background: var(--prc-primary);
+	border-color: var(--prc-primary);
+	color: #fff;
+}
+
+.prc-no-slots {
+	color: var(--prc-muted);
+	font-size: 0.875rem;
+	margin: 0;
+}
+
+.prc-booking-form {
+	padding: 1.25rem 1.5rem;
+	border-top: 1px solid var(--prc-border);
+}
+
+.prc-booking-form h4 {
+	margin: 0 0 0.5rem;
+	font-size: 1rem;
+}
+
+.prc-selected-slot {
+	margin: 0 0 1rem;
+	font-size: 0.875rem;
+	color: var(--prc-primary);
+	font-weight: 500;
+}
+
+.prc-field {
+	margin-bottom: 1rem;
+}
+
+.prc-field label {
+	display: block;
+	margin-bottom: 0.375rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.prc-field input,
+.prc-field textarea {
+	width: 100%;
+	padding: 0.625rem 0.75rem;
+	border: 1px solid var(--prc-border);
+	border-radius: 8px;
+	font-size: 0.9375rem;
+	box-sizing: border-box;
+	transition: border-color 0.15s;
+}
+
+.prc-field input:focus,
+.prc-field textarea:focus {
+	outline: none;
+	border-color: var(--prc-primary);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.prc-form-actions {
+	display: flex;
+	gap: 0.75rem;
+	margin-top: 1.25rem;
+}
+
+.prc-btn {
+	padding: 0.625rem 1.25rem;
+	border: none;
+	border-radius: 8px;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.prc-btn-nav {
+	background: #f3f4f6;
+	color: var(--prc-text);
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.25rem;
+	border-radius: 8px;
+}
+
+.prc-btn-nav:hover {
+	background: #e5e7eb;
+}
+
+.prc-btn-primary {
+	background: var(--prc-primary);
+	color: #fff;
+	flex: 1;
+}
+
+.prc-btn-primary:hover {
+	background: var(--prc-primary-hover);
+}
+
+.prc-btn-primary:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.prc-btn-secondary {
+	background: #f3f4f6;
+	color: var(--prc-text);
+}
+
+.prc-btn-secondary:hover {
+	background: #e5e7eb;
+}
+
+.prc-message {
+	padding: 1rem 1.5rem;
+	margin: 0;
+}
+
+.prc-message.prc-success {
+	background: #ecfdf5;
+	color: #065f46;
+	border-top: 1px solid #a7f3d0;
+}
+
+.prc-message.prc-error {
+	background: #fef2f2;
+	color: #991b1b;
+	border-top: 1px solid #fecaca;
+}
+
+.prc-loading {
+	padding: 1rem 1.5rem;
+	text-align: center;
+	color: var(--prc-muted);
+	font-size: 0.875rem;
+}
+
+.prc-error {
+	color: #991b1b;
+	background: #fef2f2;
+	padding: 0.75rem 1rem;
+	border-radius: 8px;
+}

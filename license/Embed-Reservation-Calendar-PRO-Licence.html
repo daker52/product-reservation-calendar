@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+	<meta charset="UTF-8">
+	<title>Embed Reservation Calendar PRO - Doživotní licence</title>
+	<style>
+		@page {
+			size: A4;
+			margin: 14mm 16mm 18mm 16mm;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			font-family: "Segoe UI", Calibri, Arial, sans-serif;
+			color: #1f2937;
+			font-size: 10pt;
+			line-height: 1.5;
+			margin: 0;
+			padding: 0;
+			background: #ffffff;
+		}
+
+		table { border-collapse: collapse; width: 100%; }
+		td { vertical-align: top; }
+
+		.banner-wrap {
+			margin: 24px auto 0;
+			text-align: center;
+			page-break-inside: avoid;
+		}
+
+		.banner-wrap img {
+			display: block;
+			margin: 0 auto;
+			border-radius: 6px;
+			border: 1px solid #dbeafe;
+		}
+
+		.banner-caption {
+			margin-top: 8px;
+			font-size: 8pt;
+			color: #94a3b8;
+			text-align: center;
+		}
+
+		.title-band {
+			background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #1d4ed8 100%);
+			color: #ffffff;
+			padding: 16px 20px;
+			margin: 14px 0 18px;
+			border-radius: 10px;
+		}
+
+		.title-band h1 {
+			margin: 0 0 4px;
+			font-size: 20pt;
+			font-weight: 700;
+			letter-spacing: 0.4px;
+		}
+
+		.title-band .tagline {
+			margin: 0;
+			font-size: 10pt;
+			opacity: 0.95;
+		}
+
+		.meta-grid {
+			margin: 0 0 18px;
+		}
+
+		.meta-box {
+			background: #f8fafc;
+			border: 1px solid #e2e8f0;
+			border-left: 4px solid #2563eb;
+			border-radius: 8px;
+			padding: 10px 12px;
+		}
+
+		.meta-label {
+			display: block;
+			font-size: 7.5pt;
+			text-transform: uppercase;
+			letter-spacing: 0.8px;
+			color: #64748b;
+			font-weight: 700;
+			margin-bottom: 3px;
+		}
+
+		.meta-value {
+			font-size: 10pt;
+			font-weight: 700;
+			color: #0f172a;
+		}
+
+		.party-box {
+			background: #ffffff;
+			border: 1px solid #e2e8f0;
+			border-radius: 10px;
+			padding: 12px 14px;
+			margin-bottom: 10px;
+		}
+
+		.party-box.provider {
+			border-top: 3px solid #2563eb;
+		}
+
+		.party-box.holder {
+			border-top: 3px solid #94a3b8;
+		}
+
+		.party-title {
+			font-size: 8pt;
+			text-transform: uppercase;
+			letter-spacing: 0.7px;
+			color: #2563eb;
+			font-weight: 700;
+			margin: 0 0 8px;
+		}
+
+		.party-box.holder .party-title { color: #475569; }
+
+		.party-name {
+			font-size: 11pt;
+			font-weight: 700;
+			color: #0f172a;
+			margin: 0 0 6px;
+		}
+
+		.party-text {
+			margin: 0;
+			font-size: 9.5pt;
+			color: #334155;
+			line-height: 1.55;
+		}
+
+		.section {
+			margin: 0 0 12px;
+			page-break-inside: avoid;
+		}
+
+		.section-head {
+			background: #eff6ff;
+			border: 1px solid #dbeafe;
+			border-radius: 8px 8px 0 0;
+			padding: 7px 12px;
+			margin: 0;
+		}
+
+		.section-head h2 {
+			margin: 0;
+			font-size: 10.5pt;
+			color: #1e40af;
+			font-weight: 700;
+		}
+
+		.section-body {
+			border: 1px solid #e2e8f0;
+			border-top: none;
+			border-radius: 0 0 8px 8px;
+			padding: 10px 12px 12px;
+			background: #ffffff;
+		}
+
+		.section-body p {
+			margin: 0 0 8px;
+			text-align: justify;
+			font-size: 9.5pt;
+			color: #334155;
+		}
+
+		.section-body p:last-child { margin-bottom: 0; }
+
+		.section-body ul {
+			margin: 0;
+			padding-left: 18px;
+		}
+
+		.section-body li {
+			margin-bottom: 5px;
+			font-size: 9.5pt;
+			color: #334155;
+			text-align: justify;
+		}
+
+		.highlight {
+			background: #fef3c7;
+			border: 1px solid #fde68a;
+			border-radius: 8px;
+			padding: 10px 12px;
+			margin: 0 0 14px;
+			font-size: 9.5pt;
+			color: #78350f;
+		}
+
+		.sign-block {
+			margin-top: 18px;
+			page-break-inside: avoid;
+		}
+
+		.sign-title {
+			font-size: 11pt;
+			font-weight: 700;
+			color: #0f172a;
+			margin: 0 0 12px;
+			padding-bottom: 6px;
+			border-bottom: 2px solid #2563eb;
+		}
+
+		.sign-box {
+			border: 1px solid #cbd5e1;
+			border-radius: 10px;
+			padding: 14px;
+			min-height: 120px;
+			background: #fafafa;
+		}
+
+		.sign-placeholder {
+			font-size: 8.5pt;
+			color: #94a3b8;
+			margin-bottom: 28px;
+		}
+
+		.sign-line {
+			border-top: 1px solid #64748b;
+			padding-top: 8px;
+			margin-top: 18px;
+		}
+
+		.sign-name {
+			font-size: 10.5pt;
+			font-weight: 700;
+			color: #0f172a;
+		}
+
+		.sign-role {
+			font-size: 9pt;
+			color: #64748b;
+			margin-top: 2px;
+		}
+
+		.doc-footer {
+			margin-top: 16px;
+			padding-top: 10px;
+			border-top: 1px solid #e2e8f0;
+			text-align: center;
+			font-size: 8pt;
+			color: #94a3b8;
+		}
+
+		.page-break { page-break-before: always; }
+
+		strong { color: #0f172a; }
+	</style>
+</head>
+<body>
+
+	<!-- TITLE -->
+	<div class="title-band">
+		<h1>DOŽIVOTNÍ PRO LICENCE</h1>
+		<p class="tagline">Oficiální licenční dokument k softwaru Embed Reservation Calendar PRO</p>
+	</div>
+
+	<!-- META INFO -->
+	<table class="meta-grid">
+		<tr>
+			<td width="33%" style="padding-right:6px;">
+				<div class="meta-box">
+					<span class="meta-label">Číslo licence</span>
+					<span class="meta-value">PRO-LIFE-2026-0001</span>
+				</div>
+			</td>
+			<td width="33%" style="padding:0 3px;">
+				<div class="meta-box">
+					<span class="meta-label">Platnost od</span>
+					<span class="meta-value">22. 6. 2026</span>
+				</div>
+			</td>
+			<td width="34%" style="padding-left:6px;">
+				<div class="meta-box">
+					<span class="meta-label">Typ licence</span>
+					<span class="meta-value">Doživotní PRO</span>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+	<div class="highlight">
+		<strong>Důležité:</strong> Tato licence není časově omezena. Držitel má doživotní přístup k PRO verzi softwaru. Licence není vázána na konkrétní osobu v okamžiku vydání — práva z ní vyplývají tomu, kdo ji legálně vlastní.
+	</div>
+
+	<!-- PARTIES -->
+	<table>
+		<tr>
+			<td width="50%" style="padding-right:8px;">
+				<div class="party-box provider">
+					<p class="party-title">Poskytovatel licence</p>
+					<p class="party-name">Ondřej Hak</p>
+					<p class="party-text">
+						Fyzická osoba podnikající dle živnostenského zákona<br>
+						Značka: <strong>K&K Code | KKCODE.CZ</strong><br>
+						IČO: <strong>24376850</strong><br>
+						Sídlo: Sněhová 339/12, 466 04 Jablonec nad Nisou<br>
+						E-mail: admin@kkcode.cz<br>
+						Web: https://kkcode.cz
+					</p>
+				</div>
+			</td>
+			<td width="50%" style="padding-left:8px;">
+				<div class="party-box holder">
+					<p class="party-title">Držitel licence</p>
+					<p class="party-name">Oprávněný držitel</p>
+					<p class="party-text">
+						Fyzická nebo právnická osoba, které byla tato licence řádně předána, nebo která ji nabyde oprávněným způsobem (prodej, dar, převod podniku apod.).<br><br>
+						Identita Držitele se doplní při převzetí licence podpisem níže.
+					</p>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+	<!-- SECTIONS -->
+	<div class="section">
+		<div class="section-head"><h2>1. Předmět licence</h2></div>
+		<div class="section-body">
+			<p>Poskytovatel uděluje Držiteli licenci k používání softwaru <strong>Embed Reservation Calendar PRO</strong> (dále jen „Software“) — rezervačního systému pro WordPress a WooCommerce — v rozsahu funkcí označených jako <strong>PRO</strong>.</p>
+			<p>Platnost licence počíná dnem <strong>22. 6. 2026</strong> a <strong>není časově omezena</strong>. Držitel má nárok na <strong>doživotní přístup k PRO verzi</strong> Software.</p>
+		</div>
+	</div>
+
+	<div class="section">
+		<div class="section-head"><h2>2. Rozsah oprávnění</h2></div>
+		<div class="section-body">
+			<ul>
+				<li>Instalace a používání Software na webových projektech Držitele v rozsahu PRO funkcí.</li>
+				<li>Přijímání aktualizací Software v rámci PRO licence po dobu existence produktu.</li>
+				<li>Technická podpora v rozsahu nabízeném Poskytovatelem pro držitele PRO licence.</li>
+				<li>Použití Software pro komerční i nekomerční účely v souladu s touto licencí.</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="section">
+		<div class="section-head"><h2>3. Omezení</h2></div>
+		<div class="section-body">
+			<ul>
+				<li>Držitel nesmí Software dále prodávat, sublicencovat, pronajímat ani komerčně šířit jako samostatný produkt bez písemného souhlasu Poskytovatele.</li>
+				<li>Držitel nesmí odstraňovat označení autora, copyright ani licenční informace.</li>
+				<li>Držitel nesmí Software zpětně analyzovat, dekompilovat ani upravovat za účelem vytvoření konkurenčního produktu, pokud to není výslovně povoleno zákonem.</li>
+				<li>Při převodu licence musí být předán i tento licenční dokument oprávněnému nabyvateli.</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="section">
+		<div class="section-head"><h2>4. Aktualizace a podpora</h2></div>
+		<div class="section-body">
+			<p>Držitel má po dobu existence produktu nárok na aktualizace PRO verze. Poskytovatel si vyhrazuje právo měnit rozsah funkcí, pokud nedojde ke zhoršení podstatných PRO vlastností. Technická podpora je poskytována dle aktuálních obchodních podmínek KKCODE.CZ.</p>
+		</div>
+	</div>
+
+	<div class="section">
+		<div class="section-head"><h2>5. Autorská práva</h2></div>
+		<div class="section-body">
+			<p>Software je autorským dílem Poskytovatele <strong>Ondřeje Haka</strong>. Tato licence nepředstavuje převod autorských práv, nýbrž pouze udělení oprávnění k užití. Všechna práva, která nejsou výslovně udělena, si Poskytovatel vyhrazuje.</p>
+		</div>
+	</div>
+
+	<div class="section">
+		<div class="section-head"><h2>6. Odpovědnost</h2></div>
+		<div class="section-body">
+			<p>Software je poskytován „tak, jak je“. Poskytovatel neodpovídá za škody způsobené nesprávným použitím, nekompatibilitou s jiným softwarem, hostingem nebo zásahem třetích stran, pokud zákon nestanoví jinak.</p>
+		</div>
+	</div>
+
+	<div class="section">
+		<div class="section-head"><h2>7. Ukončení licence</h2></div>
+		<div class="section-body">
+			<p>Licence zaniká porušením podmínek Držitelem, neoprávněným šířením Software nebo podvodným nabytím licence. Držitel je povinen přestat Software používat a odstranit jej ze svých systémů.</p>
+		</div>
+	</div>
+
+	<div class="section">
+		<div class="section-head"><h2>8. Závěrečná ustanovení</h2></div>
+		<div class="section-body">
+			<p>Tato licence představuje úplnou dohodu mezi Poskytovatelem a Držitelem ohledně užití Software v rozsahu PRO. Právní vztahy se řídí právním řádem České republiky. Spory budou řešeny přednostně smírnou cestou; nedojde-li k dohodě, rozhodují příslušné soudy České republiky.</p>
+		</div>
+	</div>
+
+	<!-- SIGNATURES -->
+	<div class="sign-block">
+		<p class="sign-title">Podpisy smluvních stran</p>
+		<table>
+			<tr>
+				<td width="50%" style="padding-right:10px;">
+					<div class="sign-box">
+						<div class="sign-placeholder">Místo pro podpis / razítko Poskytovatele</div>
+						<div class="sign-line">
+							<div class="sign-name">Ondřej Hak</div>
+							<div class="sign-role">Autor | K&K Code | KKCODE.CZ</div>
+							<div class="sign-role">Vydáno dne: 22. 6. 2026</div>
+						</div>
+					</div>
+				</td>
+				<td width="50%" style="padding-left:10px;">
+					<div class="sign-box">
+						<div class="sign-placeholder">Místo pro jméno, podpis a datum převzetí Držitele</div>
+						<div class="sign-line">
+							<div class="sign-name">Jméno Držitele licence</div>
+							<div class="sign-role">Datum převzetí: ____________________</div>
+							<div class="sign-role">Podpis: _____________________________</div>
+						</div>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="doc-footer">
+		Embed Reservation Calendar PRO &nbsp;|&nbsp; Doživotní PRO licence &nbsp;|&nbsp; PRO-LIFE-2026-0001 &nbsp;|&nbsp; © 2026 Ondřej Hak &nbsp;|&nbsp; KKCODE.CZ
+	</div>
+
+	<!-- BANNER (konec dokumentu) -->
+	<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;">
+		<tr>
+			<td align="center">
+				<div class="banner-wrap">
+					<img src="banner-print.png" alt="Embed Reservation Calendar PRO" width="480" height="320">
+					<div class="banner-caption">Embed Reservation Calendar PRO — KKCODE.CZ</div>
+				</div>
+			</td>
+		</tr>
+	</table>
+
+</body>
+</html>

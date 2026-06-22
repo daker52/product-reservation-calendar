@@ -1,0 +1,14 @@
+# Dependencies
+license/node_modules/
+license/package-lock.json
+
+# Unrelated projects bundled by mistake
+wp-ai-web-translator/
+product-card-carousel.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
